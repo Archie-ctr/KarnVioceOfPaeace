@@ -1,0 +1,180 @@
+/* Radio Karn Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green: #0B4D2B;
+  --green-light: #0d5c33;
+  --green-dark: #083d22;
+  --gold: #C9A227;
+  --gold-light: #d4ab32;
+  --text: #222222;
+  --text-muted: #6B7280;
+  --bg: #FFFFFF;
+  --bg-secondary: #F8F9FA;
+  --border: #E5E7EB;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile app-like feel */
+@media (max-width: 1023px) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Safe area for mobile bottom nav */
+@supports (padding: max(0px)) {
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Breaking News Ticker */
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.ticker-animation {
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Pulse dot for live */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* Audio wave */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar:nth-child(1) { animation: wave 1s ease-in-out infinite; }
+.wave-bar:nth-child(2) { animation: wave 1s ease-in-out 0.1s infinite; }
+.wave-bar:nth-child(3) { animation: wave 1s ease-in-out 0.2s infinite; }
+.wave-bar:nth-child(4) { animation: wave 1s ease-in-out 0.3s infinite; }
+.wave-bar:nth-child(5) { animation: wave 1s ease-in-out 0.4s infinite; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1a1; }
+
+/* Admin sidebar */
+.admin-sidebar-item {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150;
+}
+
+.admin-sidebar-item:hover {
+  @apply bg-green-50 text-green-800;
+}
+
+.admin-sidebar-item.active {
+  @apply bg-green-700 text-white;
+}
+
+/* Card */
+.card {
+  @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+}
+
+/* Mobile card full-width */
+@media (max-width: 640px) {
+  .card {
+    @apply rounded-xl;
+  }
+}
+
+/* Stat card */
+.stat-card {
+  @apply card p-6;
+}
+
+/* Table — horizontal scroll on mobile */
+.table-wrapper {
+  @apply overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  @apply w-full text-sm;
+}
+
+.data-table th {
+  @apply text-left text-xs font-semibold text-gray-500 uppercase tracking-wider pb-3 border-b border-gray-100;
+}
+
+.data-table td {
+  @apply py-3 border-b border-gray-50 text-gray-700;
+}
+
+.data-table tr:last-child td {
+  @apply border-b-0;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-green {
+  @apply badge bg-green-50 text-green-700;
+}
+
+.badge-gold {
+  @apply badge bg-yellow-50 text-yellow-700;
+}
+
+.badge-red {
+  @apply badge bg-red-50 text-red-700;
+}
+
+.badge-gray {
+  @apply badge bg-gray-100 text-gray-600;
+}
